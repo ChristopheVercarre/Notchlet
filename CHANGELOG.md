@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.8.3
+
 - Add GPT-6.3 Astra pricing, including Fast.
 
 ## 0.8.2
