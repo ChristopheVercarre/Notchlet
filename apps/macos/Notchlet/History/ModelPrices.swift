@@ -54,7 +54,7 @@ nonisolated struct ModelPrice: Hashable, Sendable {
 /// unpriced model is named in the pane instead. Kept by hand because the
 /// public catalogs lag new models by weeks. Standard short-context rates;
 /// daily token totals cannot determine per-request context or service tiers.
-/// Latest OpenAI and Anthropic model rates checked December 5, 2026:
+/// Latest OpenAI and Anthropic model rates checked December 12, 2026:
 /// https://developers.openai.com/api/docs/pricing
 /// https://platform.claude.com/docs/en/about-claude/pricing
 nonisolated enum ModelPrices {
@@ -186,6 +186,9 @@ nonisolated enum ModelPrices {
         "gpt-6.2-sol": .openAI(input: 2, output: 10, cacheRead: 0.1, cacheWrite: 2.5),
         "gpt-6.2-sol-fast": .openAI(input: 4, output: 20, cacheRead: 0.2, cacheWrite: 5),
         "gpt-6.2-sol-ultrafast": .openAI(input: 6, output: 30, cacheRead: 0.3, cacheWrite: 7.5),
+        // GPT-6.3 Astra has no Ultrafast tier.
+        "gpt-6.3-astra": .openAI(input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10),
+        "gpt-6.3-astra-fast": .openAI(input: 16, output: 80, cacheRead: 0.8, cacheWrite: 20),
         "gpt-6-luna": .openAI(input: 0.1, output: 0.5, cacheRead: 0.01, cacheWrite: 0.125),
         "gpt-6-luna-fast": .openAI(input: 0.2, output: 1, cacheRead: 0.02, cacheWrite: 0.25),
         // Daybreak's cyber models, which Codex runs once the toggle is on. No Fast tier.

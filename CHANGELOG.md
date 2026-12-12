@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add GPT-6.3 Astra pricing, including Fast.
+
 ## 0.8.2
 
 - Price GLM-5.4, MiniMax M4 and Qwen4 Max when OpenCode Go runs them and
