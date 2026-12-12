@@ -12,10 +12,6 @@ nonisolated struct ProviderArchive: Codable, Equatable, Sendable {
     /// Sealed days are contiguous: a day with no usage seals as no rows.
     var sealedThrough: DayKey?
     var rows: [DailyUsage] = []
-
-    init(providerID: String) {
-        self.providerID = providerID
-    }
 }
 
 /// One JSON file per provider under Application Support. A year is about
