@@ -121,7 +121,7 @@ struct SecretScanReaderTests {
         #expect(try await reader.next() == nil)
     }
 
-    @Test func cancellationDoesNotProduceACheckpoint() async throws {
+    @Test func cancellationDoesNotProduceACheckpoint() async {
         let reader = SecretScanReader(urls: [URL(filePath: "/missing.jsonl")], checkpoints: [:])
         let task = Task {
             withUnsafeCurrentTask { $0?.cancel() }
