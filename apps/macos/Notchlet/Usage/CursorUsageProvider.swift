@@ -1,8 +1,9 @@
 import Foundation
 
 /// Reads the token the Grok Build app (formerly Cursor) keeps in Cursor's
-/// state database and calls the endpoint behind the dashboard's usage page,
-/// which takes the token as the `WorkosCursorSessionToken` cookie prefixed
+/// state database, opening it with the app's keychain key when the app
+/// sealed it (see `CursorAppToken`), and calls the endpoint behind the
+/// dashboard's usage page, which takes the token as the `WorkosCursorSessionToken` cookie prefixed
 /// with the user id from its `sub` claim. Included usage is a monthly
 /// budget in two pools, Grok Build's own models and third-party models, on
 /// one billing cycle; on-demand spend past it is a bill, not a limit, and
@@ -32,16 +33,21 @@ struct CursorUsageProvider: HTTPUsageProvider {
         try await Self.sessionHeaders(for: option)
     }
 
+    func retryCredentialAccess() {
+        CursorAppToken.shared.retryAccess()
+    }
+
     /// The history source sends the same cookie to the usage export.
     static func sessionHeaders(for option: AuthOption) async throws -> [String: String] {
-        let token: String? = if option.id == tokenOption.id {
-            await PastedSecrets.read(providerID: "cursor", optionID: option.id)
-        } else {
-            await CredentialSupport.sqliteValue(
-                homePath: stateDatabase,
-                table: "ItemTable",
-                key: "cursorAuth/accessToken"
-            )
+        var token: String?
+        if option.id == tokenOption.id {
+            token = await PastedSecrets.read(providerID: "cursor", optionID: option.id)
+        } else if let stored = await CredentialSupport.sqliteValue(
+            homePath: stateDatabase,
+            table: "ItemTable",
+            key: "cursorAuth/accessToken"
+        ) {
+            token = try await CursorAppToken.shared.token(from: stored)
         }
         guard let token else {
             throw ProviderError.notAvailable(.signedOut)
